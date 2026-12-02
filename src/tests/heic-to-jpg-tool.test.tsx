@@ -10,12 +10,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HeicToJpgTool } from "@/modules/heic-to-jpg/presentation/components/heic-to-jpg-tool";
 import { downloadBlob } from "@/shared/lib/download";
+import { notifyError } from "@/shared/lib/notify";
 
 const heic2anyMock = vi.fn();
 vi.mock("heic2any", () => ({
   default: (...args: unknown[]) => heic2anyMock(...args),
 }));
 vi.mock("@/shared/lib/download", () => ({ downloadBlob: vi.fn() }));
+vi.mock("@/shared/lib/notify", () => ({ notifyError: vi.fn() }));
 
 const downloadMock = vi.mocked(downloadBlob);
 const createObjectUrlDescriptor = Object.getOwnPropertyDescriptor(
@@ -161,5 +163,29 @@ describe("HeicToJpgTool", () => {
     const archive = unzipSync(new Uint8Array(await archiveBlob.arrayBuffer()));
     expect(Object.keys(archive)).toEqual(["portrait.jpg", "portrait-2.jpg"]);
     expect(heic2anyMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("exports successful files and reports failed files in a partial batch", async () => {
+    heic2anyMock
+      .mockResolvedValueOnce(new Blob(["first jpg"], { type: "image/jpeg" }))
+      .mockRejectedValueOnce(new Error("unsupported image"));
+    render(<HeicToJpgTool language="en" />);
+
+    selectFiles([
+      new File(["first"], "first.heic", { type: "image/heic" }),
+      new File(["broken"], "broken.heic", { type: "image/heic" }),
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "Convert all (ZIP)" }));
+
+    await waitFor(() => expect(downloadMock).toHaveBeenCalledTimes(1));
+    const archiveBlob = downloadMock.mock.calls[0][0];
+    const archive = unzipSync(new Uint8Array(await archiveBlob.arrayBuffer()));
+    expect(Object.keys(archive)).toEqual(["first.jpg"]);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "broken.heic: This file could not be converted.",
+    );
+    expect(vi.mocked(notifyError)).toHaveBeenCalledWith(
+      "ZIP created with 1 of 2 files; some could not be converted.",
+    );
   });
 });
