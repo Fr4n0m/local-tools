@@ -14,18 +14,50 @@ export function parseImageLines(input: string): string[] {
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean)
-    .filter((line) => /^https?:\/\//i.test(line));
+    .flatMap((line) => {
+      const url = normalizeImageUrl(line);
+      return url ? [url] : [];
+    });
+}
+
+function normalizeImageUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    if (
+      (url.protocol !== "https:" && url.protocol !== "http:") ||
+      !url.hostname ||
+      url.username ||
+      url.password
+    ) {
+      return null;
+    }
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function escapeHtmlAttribute(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 }
 
 export function buildCarouselHtml(input: CarouselInput): string {
-  const urls = input.imageUrls.slice(0, 12);
+  const urls = input.imageUrls.slice(0, 12).flatMap((value) => {
+    const url = normalizeImageUrl(value);
+    return url ? [url] : [];
+  });
   const autoplayMs = safeMs(input.autoplayMs);
   const dots = input.showDots;
 
   const images = urls
     .map(
       (url, index) =>
-        `<img src="${url}" alt="Slide ${index + 1}" class="lt-slide${index === 0 ? " is-active" : ""}" loading="lazy"/>`,
+        `<img src="${escapeHtmlAttribute(url)}" alt="Slide ${index + 1}" class="lt-slide${index === 0 ? " is-active" : ""}" loading="lazy"/>`,
     )
     .join("\n      ");
 
