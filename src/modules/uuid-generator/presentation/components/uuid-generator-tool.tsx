@@ -30,8 +30,16 @@ export function UuidGeneratorTool({ language }: Props) {
   const [version, setVersion] = useState<"v4" | "v7" | "nil">("v4");
   const [stripHyphens, setStripHyphens] = useState(false);
   const [uppercase, setUppercase] = useState(false);
+  const [outputFormat, setOutputFormat] = useState<"lines" | "json" | "csv">(
+    "lines",
+  );
   const [result, setResult] = useState<string[]>([]);
-  const output = result.join("\n");
+  const output =
+    outputFormat === "json"
+      ? JSON.stringify(result, null, 2)
+      : outputFormat === "csv"
+        ? [text.csvHeader, ...result.map((value) => `"${value}"`)].join("\n")
+        : result.join("\n");
 
   const onGenerate = () => {
     setResult(
@@ -47,9 +55,11 @@ export function UuidGeneratorTool({ language }: Props) {
           min={1}
           max={100}
           value={amount}
-          onChange={(event) =>
-            setAmount(sanitizeIntInput(event.target.value, 5, 1, 100))
-          }
+          onChange={(event) => {
+            const nextAmount = sanitizeIntInput(event.target.value, 5, 1, 100);
+            if (nextAmount !== amount) setResult([]);
+            setAmount(nextAmount);
+          }}
         />
       </ToolField>
       <ToolField label={text.version}>
@@ -60,14 +70,46 @@ export function UuidGeneratorTool({ language }: Props) {
             { value: "nil", label: text.versionNil },
           ]}
           value={version}
-          onChange={(value) => setVersion(value as "v4" | "v7" | "nil")}
+          onChange={(value) => {
+            const nextVersion = value as "v4" | "v7" | "nil";
+            if (nextVersion !== version) setResult([]);
+            setVersion(nextVersion);
+          }}
         />
       </ToolField>
+      <ToolField label={text.outputFormat}>
+        <ToolSelect
+          options={[
+            { value: "lines", label: text.formatLines },
+            { value: "json", label: "JSON" },
+            { value: "csv", label: "CSV" },
+          ]}
+          value={outputFormat}
+          onChange={(value) =>
+            setOutputFormat(value as "lines" | "json" | "csv")
+          }
+        />
+      </ToolField>
+      {version === "nil" ? (
+        <p className="text-sm text-foreground/65">{text.nilHint}</p>
+      ) : null}
       <ToolToggleField label={text.stripHyphens}>
-        <ToolSwitch checked={stripHyphens} onChange={setStripHyphens} />
+        <ToolSwitch
+          checked={stripHyphens}
+          onChange={(checked) => {
+            if (checked !== stripHyphens) setResult([]);
+            setStripHyphens(checked);
+          }}
+        />
       </ToolToggleField>
       <ToolToggleField label={text.uppercase}>
-        <ToolSwitch checked={uppercase} onChange={setUppercase} />
+        <ToolSwitch
+          checked={uppercase}
+          onChange={(checked) => {
+            if (checked !== uppercase) setResult([]);
+            setUppercase(checked);
+          }}
+        />
       </ToolToggleField>
       <ToolActions
         actions={[
@@ -84,9 +126,21 @@ export function UuidGeneratorTool({ language }: Props) {
             disabled: result.length === 0,
           },
           {
-            label: text.download,
+            label:
+              outputFormat === "json"
+                ? text.downloadJson
+                : outputFormat === "csv"
+                  ? text.downloadCsv
+                  : text.download,
             onClick: () => {
-              downloadTextFile(output, "uuids.txt");
+              const extension = outputFormat === "lines" ? "txt" : outputFormat;
+              const contentType =
+                outputFormat === "json"
+                  ? "application/json;charset=utf-8"
+                  : outputFormat === "csv"
+                    ? "text/csv;charset=utf-8"
+                    : "text/plain;charset=utf-8";
+              downloadTextFile(output, `uuids.${extension}`, contentType);
             },
             disabled: result.length === 0,
           },
@@ -95,6 +149,7 @@ export function UuidGeneratorTool({ language }: Props) {
             onClick: () => {
               setAmount(5);
               setVersion("v4");
+              setOutputFormat("lines");
               setStripHyphens(false);
               setUppercase(false);
               setResult([]);
@@ -102,6 +157,7 @@ export function UuidGeneratorTool({ language }: Props) {
             disabled:
               amount === 5 &&
               version === "v4" &&
+              outputFormat === "lines" &&
               !stripHyphens &&
               !uppercase &&
               result.length === 0,

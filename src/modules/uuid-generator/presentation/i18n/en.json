@@ -7,9 +7,15 @@
   "versionV4": "Version 4",
   "versionV7": "Version 7",
   "versionNil": "Nil UUID",
+  "outputFormat": "Output format",
+  "formatLines": "One UUID per line",
+  "csvHeader": "uuid",
+  "nilHint": "A nil UUID is always 00000000-0000-0000-0000-000000000000, so it repeats for every item.",
   "stripHyphens": "Remove hyphens",
   "uppercase": "Uppercase output",
   "generate": "Generate UUIDs",
   "result": "Generated UUIDs",
-  "download": "Download TXT"
+  "download": "Download TXT",
+  "downloadJson": "Download JSON",
+  "downloadCsv": "Download CSV"
 }
