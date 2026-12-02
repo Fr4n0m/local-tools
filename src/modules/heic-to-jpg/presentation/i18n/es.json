@@ -20,5 +20,19 @@
   "photoDownloadHint": "Pulsa la foto expulsada para descargarla.",
   "empty": "Selecciona o arrastra una imagen HEIC/HEIF para empezar.",
   "done": "Archivo JPG listo para descargar",
-  "unsupported": "Solo se admiten archivos HEIC/HEIF."
+  "unsupported": "Solo se admiten archivos HEIC/HEIF.",
+  "tooManyFiles": "El lote admite un máximo de {limit} archivos.",
+  "inputFileTooLarge": "El archivo supera el límite de entrada de {limit} MiB.",
+  "batchInputTooLarge": "El total de archivos seleccionados supera el límite de entrada de {limit} MiB.",
+  "outputFileTooLarge": "El JPG supera el límite de salida de {limit} MiB.",
+  "batchOutputTooLarge": "El lote supera el límite de salida de {limit} MiB.",
+  "conversionFailed": "No se pudo convertir este archivo.",
+  "cancelConversion": "Cancelar conversión",
+  "cancelling": "Cancelando al terminar el archivo actual…",
+  "cancelled": "Conversión cancelada. Se omitieron los archivos restantes.",
+  "progress": "Convertidos {completed} de {total}. Procesando {name}.",
+  "partialResult": "ZIP creado con {success} de {total} archivos; algunos no se pudieron convertir.",
+  "batchArchiveName": "Paquete ZIP",
+  "conversionNotice": "La conversión elimina los metadatos de la foto. Los HEIC animados solo conservan el primer fotograma. No se pueden comprobar las dimensiones antes de decodificar; se limitan el tamaño de entrada, el lote y la salida.",
+  "multipleImages": "Este archivo contiene {count} imágenes; se omite para no perder imágenes del contenedor."
 }

@@ -20,5 +20,19 @@
   "photoDownloadHint": "Press the ejected photo to download it.",
   "empty": "Select or drag a HEIC/HEIF image to start.",
   "done": "JPG file ready for download",
-  "unsupported": "Only HEIC/HEIF files are supported."
+  "unsupported": "Only HEIC/HEIF files are supported.",
+  "tooManyFiles": "A batch can contain up to {limit} files.",
+  "inputFileTooLarge": "This file exceeds the {limit} MiB input limit.",
+  "batchInputTooLarge": "Selected files exceed the {limit} MiB total input limit.",
+  "outputFileTooLarge": "The JPG exceeds the {limit} MiB output limit.",
+  "batchOutputTooLarge": "The batch exceeds the {limit} MiB output limit.",
+  "conversionFailed": "This file could not be converted.",
+  "cancelConversion": "Cancel conversion",
+  "cancelling": "Cancelling after the current file finishes…",
+  "cancelled": "Conversion cancelled. Remaining files were skipped.",
+  "progress": "Converted {completed} of {total}. Processing {name}.",
+  "partialResult": "ZIP created with {success} of {total} files; some could not be converted.",
+  "batchArchiveName": "ZIP package",
+  "conversionNotice": "Conversion strips photo metadata. Animated HEIC files keep only the first frame. Dimensions cannot be checked before decoding; input size, batch size, and output size are limited.",
+  "multipleImages": "This file contains {count} images; it was skipped to avoid dropping images from the container."
 }
