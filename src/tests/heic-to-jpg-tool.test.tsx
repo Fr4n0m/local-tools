@@ -188,4 +188,86 @@ describe("HeicToJpgTool", () => {
       "ZIP created with 1 of 2 files; some could not be converted.",
     );
   });
+
+  it("rejects a converted JPG above the per-file output limit", async () => {
+    const oversizedJpg = new Blob([new Uint8Array(24 * 1024 * 1024 + 1)], {
+      type: "image/jpeg",
+    });
+    heic2anyMock.mockResolvedValue(oversizedJpg);
+    render(<HeicToJpgTool language="en" />);
+
+    selectFiles([new File(["heic"], "oversized.heic", { type: "image/heic" })]);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Press the camera to convert" }),
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "oversized.heic: The JPG exceeds the 24 MiB output limit.",
+    );
+    expect(
+      screen.queryByRole("button", { name: "Download converted JPG image" }),
+    ).not.toBeInTheDocument();
+    expect(downloadMock).not.toHaveBeenCalled();
+  });
+
+  it("stops a batch when the cumulative converted output exceeds its limit", async () => {
+    heic2anyMock
+      .mockResolvedValueOnce(
+        new Blob([new Uint8Array(23 * 1024 * 1024)], { type: "image/jpeg" }),
+      )
+      .mockResolvedValueOnce(
+        new Blob([new Uint8Array(18 * 1024 * 1024)], { type: "image/jpeg" }),
+      );
+    render(<HeicToJpgTool language="en" />);
+
+    selectFiles([
+      new File(["first"], "first.heic", { type: "image/heic" }),
+      new File(["second"], "second.heic", { type: "image/heic" }),
+      new File(["third"], "third.heic", { type: "image/heic" }),
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "Convert all (ZIP)" }));
+
+    await waitFor(() => expect(downloadMock).toHaveBeenCalledTimes(1));
+    const archiveBlob = downloadMock.mock.calls[0][0];
+    const archive = unzipSync(new Uint8Array(await archiveBlob.arrayBuffer()));
+    expect(Object.keys(archive)).toEqual(["first.jpg"]);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "second.heic: The batch exceeds the 40 MiB output limit.",
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "third.heic: The batch exceeds the 40 MiB output limit.",
+    );
+    expect(heic2anyMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("cancels the batch after the active file settles and skips remaining files", async () => {
+    let resolveConversion: ((blob: Blob) => void) | undefined;
+    heic2anyMock.mockReturnValue(
+      new Promise<Blob>((resolve) => {
+        resolveConversion = resolve;
+      }),
+    );
+    render(<HeicToJpgTool language="en" />);
+
+    selectFiles([
+      new File(["first"], "first.heic", { type: "image/heic" }),
+      new File(["second"], "second.heic", { type: "image/heic" }),
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "Convert all (ZIP)" }));
+    await waitFor(() => expect(heic2anyMock).toHaveBeenCalledTimes(1));
+
+    fireEvent.click(screen.getByRole("button", { name: "Cancel conversion" }));
+    await act(async () => {
+      resolveConversion?.(new Blob(["late jpg"], { type: "image/jpeg" }));
+    });
+
+    expect(
+      await screen.findByText(
+        "Conversion cancelled. Remaining files were skipped.",
+      ),
+    ).toHaveAttribute("role", "status");
+    expect(heic2anyMock).toHaveBeenCalledTimes(1);
+    expect(downloadMock).not.toHaveBeenCalled();
+    expect(vi.mocked(notifyError)).not.toHaveBeenCalled();
+  });
 });
