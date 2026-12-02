@@ -4,6 +4,7 @@ import {
   clampQuality,
   clampScale,
   compressedPdfName,
+  getPdfPagePixelCount,
 } from "@/modules/pdf-compressor/domain/pdf-compressor";
 
 describe("pdf compressor domain", () => {
@@ -16,5 +17,11 @@ describe("pdf compressor domain", () => {
 
   it("builds output filename", () => {
     expect(compressedPdfName("file.pdf")).toBe("file-compressed.pdf");
+  });
+
+  it("rounds page dimensions up before counting pixels", () => {
+    expect(getPdfPagePixelCount(2000.1, 2000)).toBe(4_002_000);
+    expect(getPdfPagePixelCount(0, 100)).toBeNull();
+    expect(getPdfPagePixelCount(Number.POSITIVE_INFINITY, 100)).toBeNull();
   });
 });

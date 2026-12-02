@@ -8,6 +8,20 @@
   "quality": "Calidad JPEG",
   "compress": "Comprimir PDF",
   "download": "Descargar PDF comprimido",
-  "invalid": "Archivo PDF inválido.",
-  "done": "Compresión finalizada."
+  "resultSizes": "Original: {original} · Resultado: {result}.",
+  "smallerBy": "Un {percent} más pequeño.",
+  "largerBy": "Un {percent} más grande.",
+  "invalid": "No se pudo procesar este PDF. Puede estar dañado o no ser compatible.",
+  "done": "Compresión finalizada.",
+  "fileTooLarge": "El PDF supera el límite de 30 MiB.",
+  "tooManyPages": "El PDF supera el límite de 100 páginas.",
+  "pageTooLarge": "Una página supera el límite de 12 megapíxeles.",
+  "totalTooLarge": "El documento supera el límite total de 40 megapíxeles.",
+  "outputTooLarge": "El resultado supera el límite de 100 MiB y no se descargó.",
+  "compressing": "Procesando…",
+  "compressingProgress": "Procesando página {current} de {total}…",
+  "cancel": "Cancelar",
+  "canceling": "Cancelando…",
+  "cancelled": "Compresión cancelada.",
+  "lossWarning": "Este método rasteriza cada página: se perderán texto seleccionable, enlaces, formularios y metadatos. Puede que el archivo no quede más pequeño."
 }

@@ -8,6 +8,20 @@
   "quality": "JPEG quality",
   "compress": "Compress PDF",
   "download": "Download compressed PDF",
-  "invalid": "Invalid PDF file.",
-  "done": "Compression finished."
+  "resultSizes": "Original: {original} · Output: {result}.",
+  "smallerBy": "Smaller by {percent}.",
+  "largerBy": "Larger by {percent}.",
+  "invalid": "This PDF could not be processed. It may be damaged or unsupported.",
+  "done": "Compression finished.",
+  "fileTooLarge": "The PDF exceeds the 30 MiB limit.",
+  "tooManyPages": "The PDF exceeds the 100-page limit.",
+  "pageTooLarge": "A page exceeds the 12-megapixel limit.",
+  "totalTooLarge": "The document exceeds the 40-megapixel total limit.",
+  "outputTooLarge": "The output exceeds the 100 MiB limit and was not downloaded.",
+  "compressing": "Processing…",
+  "compressingProgress": "Processing page {current} of {total}…",
+  "cancel": "Cancel",
+  "canceling": "Cancelling…",
+  "cancelled": "Compression cancelled.",
+  "lossWarning": "This method rasterizes every page: selectable text, links, forms, and metadata will be lost. The resulting file may not be smaller."
 }
