@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { SvgToFileTool } from "@/modules/svg-to-file/presentation/components/svg-to-file-tool";
@@ -11,7 +17,10 @@ vi.mock("@/shared/lib/download", () => ({
 
 function svgFile(name: string, contents: string, size?: number) {
   const file = new File([contents], name, { type: "image/svg+xml" });
-  Object.defineProperty(file, "text", { value: async () => contents });
+  Object.defineProperty(file, "text", {
+    configurable: true,
+    value: async () => contents,
+  });
   if (size !== undefined) {
     Object.defineProperty(file, "size", { value: size });
   }
@@ -69,6 +78,34 @@ describe("SvgToFileTool safety and import flow", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "The SVG file exceeds the 1 MiB limit.",
+    );
+  });
+
+  it("keeps newer pasted SVG text when an older file read completes late", async () => {
+    render(<SvgToFileTool language="en" />);
+    let resolveRead: ((value: string) => void) | undefined;
+    const pendingRead = new Promise<string>((resolve) => {
+      resolveRead = resolve;
+    });
+    const file = svgFile("stale-import.svg", "");
+    Object.defineProperty(file, "text", { value: () => pendingRead });
+    fireEvent.change(screen.getByLabelText("Import SVG file"), {
+      target: { files: [file] },
+    });
+
+    const textarea = screen.getByRole("textbox", { name: "SVG source" });
+    const newerSvg =
+      '<svg xmlns="http://www.w3.org/2000/svg"><circle r="8"/></svg>';
+    fireEvent.change(textarea, { target: { value: newerSvg } });
+
+    await act(async () => {
+      resolveRead?.('<svg xmlns="http://www.w3.org/2000/svg"><rect/></svg>');
+      await pendingRead;
+    });
+
+    expect(textarea).toHaveValue(newerSvg);
+    expect(screen.getByLabelText("File name")).toHaveValue(
+      "localtools-graphic",
     );
   });
 

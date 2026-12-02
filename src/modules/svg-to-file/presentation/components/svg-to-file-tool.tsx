@@ -188,6 +188,7 @@ export function SvgToFileTool({ language }: Props) {
           className="h-56"
           id="svg-input"
           onChange={(event) => {
+            importRunRef.current += 1;
             invalidatePendingPng();
             setSvgInput(event.target.value);
             setRenderError(null);
