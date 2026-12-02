@@ -18,5 +18,18 @@
   "validate": "Validate",
   "valid": "Valid Base64",
   "invalid": "Invalid Base64 input",
-  "error": "Invalid Base64 input"
+  "error": "Invalid Base64 input",
+  "tooManyFiles": "Select no more than {limit} files.",
+  "fileTooLarge": "{name} exceeds the {limit} MiB per-file limit.",
+  "totalTooLarge": "Selected files exceed the {limit} MiB total limit.",
+  "textInputTooLarge": "Input exceeds the {limit} character limit.",
+  "readingFiles": "Reading and encoding {count} files…",
+  "readingProgress": "Encoding file {current} of {total}…",
+  "readingLabel": "Encoding files…",
+  "filesEncoded": "Encoded {count} files ({bytes} source bytes; {characters} output characters).",
+  "selectedFiles": "{count} files selected",
+  "fileReadError": "Could not read one or more files. Select them again and retry.",
+  "largeOutputHidden": "Output is {characters} characters, so it is hidden here to keep the page responsive. Download it as a text file.",
+  "downloadOutput": "Download output",
+  "cancel": "Cancel"
 }

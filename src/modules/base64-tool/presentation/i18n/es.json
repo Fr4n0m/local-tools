@@ -18,5 +18,18 @@
   "validate": "Validar",
   "valid": "Base64 válido",
   "invalid": "Entrada Base64 inválida",
-  "error": "Entrada Base64 inválida"
+  "error": "Entrada Base64 inválida",
+  "tooManyFiles": "Selecciona como máximo {limit} archivos.",
+  "fileTooLarge": "{name} supera el límite de {limit} MiB por archivo.",
+  "totalTooLarge": "Los archivos seleccionados superan el límite total de {limit} MiB.",
+  "textInputTooLarge": "La entrada supera el límite de {limit} caracteres.",
+  "readingFiles": "Leyendo y codificando {count} archivos…",
+  "readingProgress": "Codificando archivo {current} de {total}…",
+  "readingLabel": "Codificando archivos…",
+  "filesEncoded": "Codificados {count} archivos ({bytes} bytes de origen; {characters} caracteres de salida).",
+  "selectedFiles": "{count} archivos seleccionados",
+  "fileReadError": "No se pudieron leer algunos archivos. Vuelve a seleccionarlos e inténtalo de nuevo.",
+  "largeOutputHidden": "La salida tiene {characters} caracteres y se oculta aquí para mantener la página fluida. Descárgala como archivo de texto.",
+  "downloadOutput": "Descargar salida",
+  "cancel": "Cancelar"
 }
