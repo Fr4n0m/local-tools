@@ -70,4 +70,13 @@ describe("formatJsonUseCase", () => {
       expect(result.value).toBe("1");
     }
   });
+
+  it("resolves object keys with dots and spaces through quoted JSONPath brackets", () => {
+    const result = resolveJsonPath(
+      '{"profile.data":{"display name":"Fran"}}',
+      '$["profile.data"]["display name"]',
+    );
+
+    expect(result).toEqual({ ok: true, value: "Fran" });
+  });
 });
