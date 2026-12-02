@@ -5,8 +5,22 @@
   "input": "Archivo de video",
   "dropHint": "Suelta un video o selecciónalo.",
   "bitrate": "Bitrate objetivo (kbps)",
+  "originalPreview": "Vídeo original",
+  "compressedPreview": "Vídeo recodificado",
+  "resultSizes": "Original: {original} · Resultado: {result}.",
+  "smallerBy": "Un {percent} más pequeño.",
+  "largerBy": "Un {percent} más grande.",
+  "disclaimer": "Esto vuelve a codificar el vídeo en tiempo real desde el navegador; no usa un codificador de vídeo dedicado. El archivo final puede pesar más que el original. Límites: 200 MB y 5 minutos.",
   "compress": "Comprimir video",
+  "running": "Recodificando…",
+  "cancel": "Cancelar",
   "download": "Descargar video comprimido",
   "invalid": "Archivo de video inválido.",
-  "done": "Compresión finalizada."
+  "unsupported": "Este navegador no puede capturar y recodificar vídeo con MediaRecorder.",
+  "fileTooLarge": "El vídeo supera el límite de 200 MB.",
+  "durationTooLong": "El vídeo supera el límite de 5 minutos.",
+  "outputTooLarge": "El vídeo recodificado supera el límite de 250 MB.",
+  "timeout": "La conversión ha tardado demasiado. Prueba con un vídeo más corto o pequeño.",
+  "failed": "No se pudo recodificar el vídeo. Puede que su códec no sea compatible.",
+  "progress": "Recodificando: {percent}"
 }

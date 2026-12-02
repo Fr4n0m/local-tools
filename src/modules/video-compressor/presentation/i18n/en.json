@@ -5,8 +5,22 @@
   "input": "Video file",
   "dropHint": "Drop a video or select one.",
   "bitrate": "Target bitrate (kbps)",
+  "originalPreview": "Original video",
+  "compressedPreview": "Re-encoded video",
+  "resultSizes": "Original: {original} · Output: {result}.",
+  "smallerBy": "Smaller by {percent}.",
+  "largerBy": "Larger by {percent}.",
+  "disclaimer": "This uses real-time browser re-encoding, not a dedicated video encoder. The output may be larger than the original. Limit: 200 MB and 5 minutes.",
   "compress": "Compress video",
+  "running": "Re-encoding…",
+  "cancel": "Cancel",
   "download": "Download compressed video",
   "invalid": "Invalid video file.",
-  "done": "Compression finished."
+  "unsupported": "This browser cannot capture and re-encode video with MediaRecorder.",
+  "fileTooLarge": "The video exceeds the 200 MB limit.",
+  "durationTooLong": "The video exceeds the 5-minute limit.",
+  "outputTooLarge": "The encoded output exceeded the 250 MB limit.",
+  "timeout": "Video processing timed out. Try a shorter or smaller video.",
+  "failed": "Could not re-encode this video. The codec may not be supported.",
+  "progress": "Re-encoding: {percent}"
 }
